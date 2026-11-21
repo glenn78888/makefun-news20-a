@@ -1,0 +1,8 @@
+# Scratch output of the local run and the local render.
+out/
+
+# Temporary Chrome profile the renderer creates.
+.chrome-profile/
+
+# Bundled transcripts are uploaded to make.fun, not committed.
+*.tar.gz

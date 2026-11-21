@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The world on Friday 20 November 2026</title>
+<style>
+  @page { margin: 0; }
+
+  :root {
+    --paper:  #f2ece0;
+    --paper2: #eae2d2;
+    --ink:    #17150f;
+    --ink2:   #3d382c;
+    --red:    #a01d14;
+    --rule:   #17150f;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 1024px;
+    height: 1024px;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* A faint paper grain, so the page does not look like a flat vector sheet. */
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(120,100,70,.07), transparent 42%),
+      radial-gradient(circle at 82% 78%, rgba(120,100,70,.06), transparent 46%),
+      radial-gradient(circle at 55% 40%, rgba(150,130,95,.05), transparent 55%);
+  }
+
+  .page {
+    position: relative;
+    width: 1024px;
+    height: 1024px;
+    padding: 15px 24px 10px 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------------- masthead ---------------- */
+
+  .masthead { height: 92px; flex: 0 0 92px; }
+
+  .mast-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 10.5px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--ink2);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 4px;
+  }
+  .mast-top .tag { color: var(--red); font-weight: 700; }
+
+  .mast-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 6px;
+  }
+  .mast-main h1 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 51px;
+    line-height: .96;
+    font-weight: 700;
+    letter-spacing: -.015em;
+  }
+  .mast-main h1 .dow {
+    display: inline-block;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: .2em;
+    color: var(--red);
+    vertical-align: 14px;
+    margin-left: 12px;
+    text-transform: uppercase;
+  }
+  .mast-side {
+    text-align: right;
+    font-size: 10.5px;
+    line-height: 1.55;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink2);
+    padding-bottom: 4px;
+  }
+  .mast-side b { color: var(--ink); }
+
+  .rule-heavy {
+    height: 4px;
+    background: var(--rule);
+    margin-top: 7px;
+  }
+  .rule-thin {
+    height: 1px;
+    background: var(--rule);
+    margin-top: 2px;
+  }
+
+  /* ---------------- lead story ---------------- */
+
+  .hero {
+    margin-top: 11px;
+    height: 236px;
+    flex: 0 0 236px;
+    display: flex;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 10px;
+  }
+  .hero figure { margin: 0; width: 372px; flex: 0 0 372px; }
+  .hero figure img {
+    width: 372px;
+    height: 226px;
+    object-fit: cover;
+    display: block;
+    filter: saturate(.92) contrast(1.02);
+  }
+  .hero .copy {
+    flex: 1 1 auto;
+    padding: 0 0 0 18px;
+    display: flex;
+    flex-direction: column;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .hero h2 {
+    margin: 5px 0 0 0;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 31px;
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -.012em;
+  }
+  .hero .lede {
+    margin: 7px 0 0 0;
+    font-size: 13.5px;
+    line-height: 1.36;
+    color: var(--ink2);
+  }
+  .hero ul { margin: 8px 0 0 0; padding: 0; list-style: none; }
+  .hero li {
+    font-size: 11.5px;
+    line-height: 1.3;
+    color: var(--ink2);
+    padding-left: 11px;
+    position: relative;
+    margin-bottom: 3px;
+  }
+  .hero li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    width: 5px;
+    height: 5px;
+    background: var(--red);
+  }
+  .hero li b { color: var(--ink); }
+
+  /* ---------------- the cards ---------------- */
+
+  .rows { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .row {
+    display: flex;
+    gap: 12px;
+    margin-top: 11px;
+    height: 298px;
+    flex: 0 0 298px;
+  }
+  .row:first-child { margin-top: 10px; }
+
+  .card {
+    width: 235px;
+    flex: 0 0 235px;
+    display: flex;
+    flex-direction: column;
+  }
+  .card .photo {
+    height: 112px;
+    width: 235px;
+    overflow: hidden;
+    background: var(--paper2);
+  }
+  .card .photo img {
+    width: 235px;
+    height: 112px;
+    object-fit: cover;
+    display: block;
+    filter: saturate(.9) contrast(1.03);
+  }
+  .card .photo.plain {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--rule);
+    background:
+      repeating-linear-gradient(135deg, rgba(23,21,15,.055) 0 2px, transparent 2px 7px),
+      var(--paper2);
+  }
+  .card .photo.plain span {
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ink2);
+    text-align: center;
+    padding: 0 12px;
+  }
+
+  /* The market card carries the day's closing figures instead of a picture. */
+  .card .photo.figures {
+    border: 1px solid var(--rule);
+    background: var(--paper2);
+    display: flex;
+    flex-direction: column;
+  }
+  .fighead {
+    font-size: 8.5px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--ink2);
+    padding: 5px 0 4px;
+    border-bottom: 1px solid rgba(23,21,15,.28);
+  }
+  .figrow {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    padding: 0 6px;
+  }
+  .fig {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    border-right: 1px solid rgba(23,21,15,.28);
+  }
+  .fig:last-child { border-right: 0; }
+  .fig b {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 23px;
+    line-height: 1;
+    font-weight: 700;
+    color: var(--red);
+    display: block;
+  }
+  .fig i {
+    font-style: normal;
+    font-size: 9px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink2);
+    display: block;
+    margin-top: 6px;
+  }
+  .card h3 {
+    margin: 7px 0 0 0;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 17.5px;
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -.012em;
+  }
+  .card p {
+    margin: 6px 0 0 0;
+    font-size: 11.9px;
+    line-height: 1.34;
+    color: var(--ink2);
+  }
+  .card p b { color: var(--ink); }
+
+  /* ---------------- footer ---------------- */
+
+  .footer {
+    margin-top: 9px;
+    height: 26px;
+    flex: 0 0 26px;
+    border-top: 2px solid var(--rule);
+    padding-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 9px;
+    letter-spacing: .05em;
+    color: var(--ink2);
+    text-transform: uppercase;
+  }
+  .footer .ai { color: var(--red); font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
+  .footer .src { text-align: right; max-width: 660px; line-height: 1.35; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <div class="mast-top">
+      <span class="tag">make.fun daily &middot; the world in one image</span>
+      <span>compiled from Reuters &middot; AP &middot; Al Jazeera &middot; ISW &middot; CNN &middot; GDACS</span>
+    </div>
+    <div class="mast-main">
+      <h1>FRIDAY 20 NOVEMBER 2026</h1>
+      <div class="mast-side">
+        <b>World edition</b><br>
+        Nine stories<br>
+        Every continent<br>
+        One day, in one frame
+      </div>
+    </div>
+  </header>
+
+  <div class="rule-heavy"></div>
+  <div class="rule-thin"></div>
+
+  <section class="hero">
+    <figure>
+      <img src="assets/strike.jpg" alt="Light streaks crossing the night sky above a city">
+    </figure>
+    <div class="copy">
+      <div class="kicker">Lead story &middot; War in Europe</div>
+      <h2>Russia's biggest barrage of the month hits Ukraine</h2>
+      <p class="lede">More than <b>110 missiles</b> and <b>400+ drones</b> struck Ukrainian cities
+        overnight into 20 November, hitting energy, transport and rail sites. Three Kyiv bridges
+        were damaged; <b>eight people were killed</b> and 28 wounded.</p>
+      <ul>
+        <li>Three objects, likely two missiles and a drone, entered <b>Polish airspace</b> — Poland's
+          defence minister called it a Russian "provocation".</li>
+        <li>Trump said Putin was <b>"tired" and ready for a deal</b>; Kushner said Trump is open to a
+          NATO-like mutual defence guarantee for Kyiv.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="rows">
+    <div class="row">
+
+      <article class="card">
+        <div class="photo"><img src="assets/tankers.jpg" alt="A tanker on a grey sea under an overcast sky"></div>
+        <div class="kicker">Middle East &middot; Energy</div>
+        <h3>Tehran moves to run the US naval blockade</h3>
+        <p>Washington tightened the blockade of Iran to cover cargo handed over at sea. Iranian
+          hardliners gathered a <b>convoy of oil tankers</b> at Kharg Island to break it; ISW assesses
+          Tehran will likely try in coming days.</p>
+      </article>
+
+      <article class="card">
+        <div class="photo"><img src="assets/gaza.jpg" alt="A concrete wall and a tank silhouette at dusk"></div>
+        <div class="kicker">Gaza</div>
+        <h3>Israeli drone strikes kill seven in central Gaza</h3>
+        <p>Four died in a strike on the <b>al-Bureij camp</b>. The army said it had killed three
+          Hamas and Islamic Jihad commanders and concluded a tank raid that carried armour across
+          the "Yellow Line".</p>
+      </article>
+
+      <article class="card">
+        <div class="photo"><img src="assets/tents.jpg" alt="Rows of aid tents on dry ground at sunrise"></div>
+        <div class="kicker">Africa &middot; Humanitarian</div>
+        <h3>Ethiopia border war nears 700,000 displaced</h3>
+        <p>Islamic Relief says <b>688,800 people</b> have been driven from their homes by fighting
+          between Somali and Oromo communities near Kenya, and that about 50,000 crossed into
+          Kenya.</p>
+      </article>
+
+      <article class="card">
+        <div class="photo figures">
+          <div class="fighead">Friday close, 20 November</div>
+          <div class="figrow">
+            <div class="fig"><b>&minus;1.9%</b><i>Dow</i></div>
+            <div class="fig"><b>&minus;3.7%</b><i>S&amp;P 500</i></div>
+            <div class="fig"><b>&minus;5.3%</b><i>Nasdaq</i></div>
+          </div>
+        </div>
+        <div class="kicker">Economy &middot; AI rout</div>
+        <h3>Dow plunges 950 points; Nasdaq wipes out 2026 gains</h3>
+        <p>Both the Dow and the S&amp;P 500 closed in <b>correction</b>, and the Nasdaq ended the
+          year 2.7% lower. Investors took profits after Anthropic's IPO; the SEC is said to be
+          looking into Nvidia's accounting.</p>
+      </article>
+
+    </div>
+
+    <div class="row">
+
+      <article class="card">
+        <div class="photo"><img src="assets/summit.jpg" alt="An empty conference hall with three chairs at dusk"></div>
+        <div class="kicker">Diplomacy &middot; Shenzhen</div>
+        <h3>Trump, Xi and Putin sign a joint "peace declaration"</h3>
+        <p>The first-ever trilateral meeting of US, Chinese and Russian leaders ended with a pledge to
+          <b>reform the UN</b> and shield its leaders from prosecution. Trump briefed the press on
+          Friday.</p>
+      </article>
+
+      <article class="card">
+        <div class="photo"><img src="assets/harbour.jpg" alt="A night harbour skyline with cranes and lights"></div>
+        <div class="kicker">Asia &middot; APEC</div>
+        <h3>Beijing rebukes Japan over Taiwan</h3>
+        <p>China's foreign ministry urged Japan to <b>retract its remarks</b> and change its
+          attitude on Taiwan as PM Takaichi met Xi in Shenzhen — and left with no agreements.</p>
+      </article>
+
+      <article class="card">
+        <div class="photo"><img src="assets/flood.jpg" alt="A flooded street with submerged cars at dusk"></div>
+        <div class="kicker">Climate &middot; Floods</div>
+        <h3>Florida floods: 20 inches of rain in a week</h3>
+        <p>More than <b>20 inches of rain in a week</b> left parts of Florida under water, with
+          flood watches running through the 20th. GDACS lists fresh floods in Brazil and Indonesia
+          that day.</p>
+      </article>
+
+      <article class="card">
+        <div class="photo"><img src="assets/tennis.jpg" alt="An empty floodlit tennis stadium at night"></div>
+        <div class="kicker">Sport &middot; Turin</div>
+        <h3>Alcaraz into the ATP Finals semi-finals</h3>
+        <p>The season-ending finals in Turin run to 22 November. <b>Alcaraz beat Tiafoe 6-2, 6-2</b>
+          on opening night and made the last four; world No. 1 Zverev topped his group.</p>
+      </article>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span class="ai">Illustrations are AI-generated, not news photographs</span>
+    <span class="src">Sources: Reuters &middot; AP &middot; Bloomberg &middot; CNN &middot; Al Jazeera &middot; Haaretz &middot; ISW &middot; The Guardian &middot; ABC News &middot; Washington Times &middot; Dawan Africa &middot; GDACS &middot; ATP Tour</span>
+  </footer>
+
+</div>
+</body>
+</html>
